@@ -1,0 +1,65 @@
+
+import javax.swing.*;
+import java.awt.*;
+
+public class Main extends JFrame {
+
+    // 画面を切り替えるためのレイアウト
+    CardLayout cardLayout;
+    JPanel mainPanel;
+
+    public Main() {
+
+        // ウィンドウの設定
+        setTitle("ゲーム");
+        setSize(600, 400);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
+        // 画面切り替えの設定
+        cardLayout = new CardLayout();
+        mainPanel = new JPanel(cardLayout);
+
+        // タイトル画面
+        JPanel titlePanel = new JPanel();
+        titlePanel.setLayout(new GridBagLayout());
+
+        JButton startButton = new JButton("スタート");
+
+        titlePanel.add(startButton);
+
+        // ゲーム画面
+        JPanel gamePanel = new JPanel();
+        gamePanel.setLayout(new GridBagLayout());
+
+        JButton backButton = new JButton("タイトルへ戻る");
+
+        gamePanel.add(backButton);
+
+        // 画面を登録
+        mainPanel.add(titlePanel, "TITLE");
+        mainPanel.add(gamePanel, "GAME");
+
+        // スタートボタンを押したとき
+        startButton.addActionListener(e -> {
+            cardLayout.show(mainPanel, "GAME");
+        });
+
+        // タイトルへ戻るボタンを押したとき
+        backButton.addActionListener(e -> {
+            cardLayout.show(mainPanel, "TITLE");
+        });
+
+        // ウィンドウに画面を追加
+        add(mainPanel);
+
+        // 最初はタイトル画面を表示
+        cardLayout.show(mainPanel, "TITLE");
+
+        setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new Main();
+    }
+}
