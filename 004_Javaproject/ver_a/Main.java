@@ -1,12 +1,12 @@
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.*; // Swingライブラリ ウィンドウなど画面部品
+import java.awt.*;  // AWTライブラリ レイアウト設定に
 
 public class Main extends JFrame {
 
     // 画面を切り替えるためのレイアウト
-    CardLayout cardLayout;
-    JPanel mainPanel;
+    CardLayout cardLayout; // 複数の画面を扱う型
+    JPanel mainPanel; // タイトルとゲーム画面を管理するパネル(型)
 
     public Main() {
 
