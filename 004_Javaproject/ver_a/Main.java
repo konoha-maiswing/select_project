@@ -11,12 +11,14 @@ public class Main extends JFrame {
     public Main() {
 
         // ウィンドウの設定
-        setTitle("ゲーム");
-        setSize(600, 400);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setTitle("ゲーム"); // タイトル
+        setSize(600, 400); // 画面サイズ
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // ウィンドウ閉じるボタン押した時の動作
+        setLocationRelativeTo(null); // ウィンドウを画面中央に
 
         // 画面切り替えの設定
+        // CardLayoutのインスタンスを作成する
+        // このレイアウトを使うことで画面を切り替えられる
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
