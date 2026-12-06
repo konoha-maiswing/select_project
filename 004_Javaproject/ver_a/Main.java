@@ -23,8 +23,8 @@ public class Main extends JFrame {
         mainPanel = new JPanel(cardLayout);
 
         // タイトル画面
-        JPanel titlePanel = new JPanel();
-        titlePanel.setLayout(new GridBagLayout());
+        JPanel titlePanel = new JPanel(); // 画面パネル作成
+        titlePanel.setLayout(new GridBagLayout()); // レイアウト設定
 
         JButton startButton = new JButton("スタート");
 
